@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCE PAPER 37 (QP38) — Prepared by: Dvarkesh B Mahera</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #eff6ff;
+    --primary-hover: #1d4ed8;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Gujarati", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .hidden { display: none !important; }
+
+  /* Start Screen */
+  .start-wrapper {
+    max-width: 780px;
+    margin: 40px auto;
+    padding: 0 16px;
+  }
+  .start-card {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .start-hero {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 32px 28px;
+  }
+  .start-hero h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  .start-hero p { opacity: 0.9; font-size: 0.95rem; }
+  .start-body { padding: 28px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .meta-box {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .meta-box .val { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+  .meta-box .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .sec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+    font-size: 0.92rem;
+  }
+  .sec-table th, .sec-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .sec-table th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .form-group { flex: 1; min-width: 220px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover { background: #6d28d9; }
+  .btn-outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-lg { padding: 13px 26px; font-size: 1rem; width: 100%; }
+
+  /* Exam Header */
+  .exam-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .exam-title { font-weight: 700; font-size: 1rem; }
+  .exam-sub { font-size: 0.78rem; color: #94a3b8; }
+  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .timer-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .timer-box.warn { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+  .timer-box.danger { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+  /* Section Tabs */
+  .section-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .sec-tab {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sec-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sec-tab .badge {
+    margin-left: 6px;
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.08);
+  }
+  .sec-tab.active .badge { background: rgba(255,255,255,0.22); }
+
+  /* Exam Main Layout */
+  .exam-layout {
+    max-width: 1320px;
+    margin: 18px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .exam-layout { grid-template-columns: 1fr; }
+  }
+  .q-card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    overflow: hidden;
+  }
+  .q-top {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-num-badge { font-weight: 700; font-size: 1rem; color: var(--primary); }
+  .q-sec-pill {
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .q-body { padding: 22px 24px; }
+  .q-text { font-size: 1.04rem; margin-bottom: 20px; color: #0f172a; }
+  .q-ignored-note {
+    background: var(--amber-bg);
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+  .code-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.86rem;
+    display: block;
+    overflow-x: auto;
+  }
+  .code-table th, .code-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: center;
+    min-width: 30px;
+  }
+  .code-table th { background: #f1f5f9; font-weight: 700; }
+
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.12s;
+    background: #fff;
+  }
+  .opt-item:hover { border-color: #93c5fd; background: #f8fafc; }
+  .opt-item.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .opt-item.selected .opt-letter {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .opt-text { padding-top: 2px; font-size: 0.98rem; }
+
+  .q-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .q-footer-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Sidebar Palette */
+  .sidebar {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.78rem;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
+  .dot-ans { background: var(--green); }
+  .dot-notans { background: var(--red); }
+  .dot-mark { background: var(--purple); }
+  .dot-unvis { background: #e2e8f0; border: 1px solid #cbd5e1; }
+  .palette-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-height: 410px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .p-btn {
+    height: 36px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+  }
+  .p-btn.current { outline: 2.5px solid #0f172a; outline-offset: 1px; }
+  .p-btn.answered { background: var(--green); color: #fff; border-color: var(--green); }
+  .p-btn.visited { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+  .p-btn.marked { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .p-btn.marked.answered::after {
+    content: "";
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    bottom: 2px; right: 2px;
+    border: 1px solid #fff;
+  }
+
+  /* Results Screen */
+  .result-wrapper { max-width: 1040px; margin: 28px auto; padding: 0 16px 50px; }
+  .score-banner {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .score-big { font-size: 2.5rem; font-weight: 800; line-height: 1.1; }
+  .stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-card .n { font-size: 1.5rem; font-weight: 700; }
+  .stat-card .l { font-size: 0.8rem; color: var(--muted); }
+  .card-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .card-box h2 { font-size: 1.15rem; margin-bottom: 14px; }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .review-item.rev-correct { border-left: 5px solid var(--green); }
+  .review-item.rev-wrong { border-left: 5px solid var(--red); }
+  .review-item.rev-skip { border-left: 5px solid #94a3b8; }
+  .rev-opts { margin-top: 10px; display: grid; gap: 6px; }
+  .rev-opt {
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 0.92rem;
+    border: 1px solid var(--border);
+  }
+  .rev-opt.is-correct { background: var(--green-bg); border-color: var(--green); font-weight: 600; }
+  .rev-opt.is-wrong { background: var(--red-bg); border-color: var(--red); }
+
+  /* Pause Overlay */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.85);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .overlay-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="start-wrapper">
+  <div class="start-card">
+    <div class="start-hero">
+      <h1>CCE PAPER 37 (QP38)</h1>
+      <p>Prepared by: Dvarkesh B Mahera &bull; Full-Length Online Mock Test (2 Hours)</p>
+    </div>
+    <div class="start-body">
+      <div class="meta-grid">
+        <div class="meta-box"><div class="val">150</div><div class="lbl">Total Questions</div></div>
+        <div class="meta-box"><div class="val">2 Hours</div><div class="lbl">120 Minutes Timer</div></div>
+        <div class="meta-box"><div class="val">5</div><div class="lbl">Sections</div></div>
+        <div class="meta-box"><div class="val">Instant</div><div class="lbl">Score &amp; Review</div></div>
+      </div>
+
+      <table class="sec-table">
+        <thead>
+          <tr><th>Section</th><th>Questions</th><th>Q. Range</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>English</td><td>15</td><td>Q1 &ndash; Q15</td></tr>
+          <tr><td>Gujarati</td><td>15</td><td>Q16 &ndash; Q30</td></tr>
+          <tr><td>General Awareness &amp; Current Affairs</td><td>30</td><td>Q31 &ndash; Q60</td></tr>
+          <tr><td>Quantitative Aptitude</td><td>30</td><td>Q61 &ndash; Q90</td></tr>
+          <tr><td>Reasoning</td><td>60</td><td>Q91 &ndash; Q150</td></tr>
+        </tbody>
+      </table>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="candName">Candidate Name (Optional)</label>
+          <input type="text" id="candName" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Marking Scheme (Auto)</label>
+          <input type="text" value="+1 Correct / -0.25 Wrong (Fixed)" disabled style="background:#f8fafc; color:#0f172a; font-weight:600; cursor:not-allowed;">
+          <input type="hidden" id="negMark" value="0.25">
+        </div>
+      </div>
+
+      <div id="resumeBox" class="q-ignored-note hidden" style="margin-bottom:16px;">
+        A saved attempt was found in your browser. You can resume where you left off or start fresh.
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="resumeBtn" class="btn btn-success btn-lg hidden" onclick="resumeTest()">Resume Saved Test</button>
+        <button class="btn btn-primary btn-lg" onclick="startNewTest()">Start 2-Hour Mock Test</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM SCREEN -->
+<div id="examScreen" class="hidden">
+  <header class="exam-header">
+    <div>
+      <div class="exam-title">CCE PAPER 37 (QP38) <span style="font-weight:400; font-size:0.85rem; color:#cbd5e1;">| Prepared by: Dvarkesh B Mahera</span></div>
+      <div class="exam-sub" id="candDisplay">Candidate: Aspirant</div>
+    </div>
+    <div class="header-right">
+      <div id="timerDisplay" class="timer-box">02:00:00</div>
+      <button class="btn btn-outline" style="padding:7px 12px;" onclick="togglePause()">Pause</button>
+      <button class="btn btn-danger" style="padding:7px 14px;" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+  </header>
+
+  <div id="sectionBar" class="section-bar"></div>
+
+  <div class="exam-layout">
+    <!-- Question Area -->
+    <div class="q-card">
+      <div class="q-top">
+        <span id="qNumLabel" class="q-num-badge">Question 1 of 150</span>
+        <span id="qSecLabel" class="q-sec-pill">English</span>
+      </div>
+      <div class="q-body">
+        <div id="qIgnoredBanner" class="q-ignored-note hidden">
+          <strong>Official Notice:</strong> Discrepancy was found in this question/answer in the official paper. It is ignored for all candidates in scoring.
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="optionsList" class="options-list"></div>
+      </div>
+      <div class="q-footer">
+        <div class="q-footer-group">
+          <button class="btn btn-purple" onclick="markAndNext()">Mark for Review &amp; Next</button>
+          <button class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div class="q-footer-group">
+          <button class="btn btn-outline" id="prevBtn" onclick="goPrev()">&larr; Previous</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="goNext()">Save &amp; Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Question Palette -->
+    <aside class="sidebar">
+      <div class="legend-grid">
+        <div class="legend-item"><span class="dot dot-ans"></span> Answered (<span id="cntAns">0</span>)</div>
+        <div class="legend-item"><span class="dot dot-notans"></span> Not Answered (<span id="cntNotAns">0</span>)</div>
+        <div class="legend-item"><span class="dot dot-mark"></span> Marked (<span id="cntMark">0</span>)</div>
+        <div class="legend-item"><span class="dot dot-unvis"></span> Not Visited (<span id="cntUnvis">150</span>)</div>
+      </div>
+      <div class="palette-controls">
+        <span id="paletteTitle">Question Palette</span>
+        <label style="font-weight:500; font-size:0.8rem; cursor:pointer;">
+          <input type="checkbox" id="showAllToggle" onchange="renderPalette()"> Show All 150
+        </label>
+      </div>
+      <div id="paletteGrid" class="palette-grid"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- PAUSE OVERLAY -->
+<div id="pauseOverlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h2 style="margin-bottom:10px;">Test Paused</h2>
+    <p style="color:var(--muted); margin-bottom:20px;">Your 2-hour countdown timer is paused. Click below when you are ready to continue.</p>
+    <button class="btn btn-primary btn-lg" onclick="togglePause()">Resume Test</button>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="resultScreen" class="result-wrapper hidden">
+  <div class="score-banner">
+    <div>
+      <div style="opacity:0.85; font-size:0.9rem;" id="resCandName">Mock Test Result</div>
+      <div class="score-big" id="resScore">0 / 148</div>
+      <div style="margin-top:6px; opacity:0.9; font-size:0.92rem;" id="resSub">Accuracy: 0% &bull; Time Taken: 00:00:00</div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-outline" style="background:rgba(255,255,255,0.15); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="window.print()">Print Report</button>
+      <button class="btn btn-success" onclick="restartFromResult()">Retake Test</button>
+    </div>
+  </div>
+
+  <div class="stat-cards">
+    <div class="stat-card"><div class="n" style="color:var(--green);" id="stCorrect">0</div><div class="l">Correct</div></div>
+    <div class="stat-card"><div class="n" style="color:var(--red);" id="stWrong">0</div><div class="l">Incorrect</div></div>
+    <div class="stat-card"><div class="n" style="color:var(--muted);" id="stSkip">0</div><div class="l">Unattempted</div></div>
+    <div class="stat-card"><div class="n" style="color:var(--amber);" id="stNeg">0</div><div class="l">Negative Marks</div></div>
+    <div class="stat-card"><div class="n" style="color:var(--primary);" id="stAcc">0%</div><div class="l">Accuracy</div></div>
+  </div>
+
+  <div class="card-box">
+    <h2>Section-Wise Performance</h2>
+    <table class="sec-table" id="secResultTable">
+      <thead>
+        <tr><th>Section</th><th>Total</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Score</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p style="font-size:0.82rem; color:var(--muted); margin-top:6px;">* Note: Q118 and Q147 (Reasoning) were officially ignored due to question/answer discrepancies and are excluded from the 148 scored questions. Ambiguous questions (Q4, Q20, Q47, Q144) award full marks for any officially accepted option.</p>
+  </div>
+
+  <div class="card-box">
+    <h2>Detailed Answer Key &amp; Review</h2>
+    <div class="filter-bar">
+      <button class="btn btn-primary" onclick="renderReview('all', this)">All (150)</button>
+      <button class="btn btn-outline" onclick="renderReview('wrong', this)">Incorrect</button>
+      <button class="btn btn-outline" onclick="renderReview('correct', this)">Correct</button>
+      <button class="btn btn-outline" onclick="renderReview('skip', this)">Unattempted</button>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"num": 1, "section": "English", "q": "Choose the most suitable article to complete the given sentence.<br>She bought ___ umbrella, though the sky looked clear.", "options": ["a", "an", "the", "No article"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 2, "section": "English", "q": "In the following question, the underlined part contains an error. Choose the option that best replaces the underlined part to make the sentence<br>grammatically correct.<br>She is interested on learning new languages.", "options": ["interested by", "interested for", "interested in", "interested at"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 3, "section": "English", "q": "Select the most appropriate option to complete the sentence.<br>&quot;Proper time ______ leads to better productivity.&quot;", "options": ["manage", "squandering", "dissipation", "management"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 4, "section": "English", "q": "Choose the correct indirect speech form of the given sentence.<br>The principal said to the staff, &quot;Please submit your annual performance reports by the fifteenth of next month.&quot;", "options": ["The principal requested the staff to submit their annual performance reports by the fifteenth of the following month.", "The principal told the staff to submit your annual performance reports by the fifteenth of the next month.", "The principal said to the staff to please submit their annual performance reports by the fifteenth of the following month.", "The principal requested the staff that they submitted their annual performance reports by the fifteenth of the following month."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 5, "section": "English", "q": "Choose the one word that best describes the following.<br>A person who cannot be tamed or subdued; wild and uncontrollable.", "options": ["Docile", "Indomitable", "Ferocious", "Intractable"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 6, "section": "English", "q": "Select the option that can be used as a one-word substitute for the given phrase.<br>Land covered by water on all sides", "options": ["Island", "Peninsula", "Volcano", "Mainland"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 7, "section": "English", "q": "Arrange the following logically. P remains constant.<br>P= The Sundarbans, on the southern fringe<br>Q= to provide quality drinking<br>R= water to its human and<br>S= of West Bengal, may soon struggle<br>T= non-human residents", "options": ["SQRT", "RQST", "TQSR", "SRQT"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 8, "section": "English", "q": "Choose the correct compound form of the given complex sentence.<br>If you work hard, you will succeed.", "options": ["You will succeed because you work hard.", "Work hard and you will succeed.", "You worked hard, so you succeeded.", "Work hard to succeed."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 9, "section": "English", "q": "Choose the appropriate option to correct the bold part of the given sentence.<br>When we reached the station, the train left just a minute ago.", "options": ["has left", "had left", "was leaving", "had been leaving"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 10, "section": "English", "q": "Select the sentence that uses the past tense correctly.", "options": ["The children had play outside until it started to rain.", "The children were playing outside since it started to rain.", "The children had been playing outside until it started to rain.", "The children have been playing outside until it started to rain."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 11, "section": "English", "q": "Identify the word that aligns most closely with the meaning of the highlighted word in the given sentence.<br>They lived in an affluent neighbourhood filled with luxurious houses.", "options": ["poor", "crowded", "penniless", "wealthy"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 12, "section": "English", "q": "Select the most appropriate option to complete the given sentence.<br>Steroids are produced by the body to help _______ damaged tissue.", "options": ["hill", "heel", "he’ll", "heal"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 13, "section": "English", "q": "Select the most appropriate meaning of the given proverb.<br>Easy come, easy go.", "options": ["Luck plays a minimal role in acquiring possessions.", "The easier something is to get, the more valuable it is.", "Things that are easily acquired are often easily lost.", "Hard work always pays off in the long run."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 14, "section": "English", "q": "Select the option that transforms the given sentence to passive voice.<br>How can you say this?", "options": ["How can you be said this?", "How can this be said by you?", "How can this by you said?", "How can you be saying this?"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 15, "section": "English", "q": "&quot;He left an hour ago.&quot; નો સાચો ગુજરાતી અનુવાદ કયો છે?", "options": ["તેકલાક પહેલાંગયો.", "તેકલાક પછી જશે.", "તેકલાકથી અહીં છે.", "તેકલાક પહેલાંઆવ્યો."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 16, "section": "Gujarati", "q": "&#x27;વાતનાંવડાંન થાય&#x27; રૂઢિપ્રયોગનો અર્થશુંથાય?", "options": ["માત્ર વાતો કરવાથી કામ સિદ્ધ થતુંનથી.", "વધારે વાતો કરવી.", "વાતનેવધારીનેકહેવી.", "વાત કરવી નહીં.હીં"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 17, "section": "Gujarati", "q": "‘અદ્ભુત’ શબ્દનો સમાનાર્થી શબ્દ શોધો.", "options": ["સામાન્ય", "અલૌકિક", "નબળું", "સરળ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 18, "section": "Gujarati", "q": "‘હાસ્ય’ શબ્દનો વિરુદ્ધાર્થી કયો છે?", "options": ["સ્મિ ત", "આનંદ", "રુદન", "ખુશી"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 19, "section": "Gujarati", "q": "એક જ શબ્દનો એકથી વધુવખત પ્રયોગ થાય, પરંતુદરેકરે વખતેઅર્થજુદો હોય, ત્યાંકયો અલંકાર હોય છે?", "options": ["શબ્દાનુપ્રાસ", "યમક", "ઉપમા", "રૂપક"], "correct": [], "ignored": false, "ambiguous": true, "note": "Note: For this question, ambiguity is found in question/answer. Candidate will get full marks for this question if any of the correct options are chosen."}, {"num": 20, "section": "Gujarati", "q": "&#x27;ગિરિધર&#x27; શબ્દનો સમાસ ઓળખાવો.", "options": ["ઉપપદ", "કર્મધારય", "તત્પુરુષ", "દ્વંદ્વ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 21, "section": "Gujarati", "q": "ફૂટું ફૂટું ફરફર થતુંરૂપ ખીલ્યુંધરાનું. : આપેલ પંક્તિનો છંદ ઓળખાવો.", "options": ["શિખરિણી", "મંદાક્રાન્તા", "પૃથ્વી", "હરિણી"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 22, "section": "Gujarati", "q": "આપેલ વિકપોમાંથી ‘સુષુપ્ત’ શબ્દનો સાચો સંધિ વિચ્છેદ શોધો.", "options": ["સુ + સુપ્ત", "સુષુ + પ્ત", "સુ + ષુત", "સુસુ + ત"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 23, "section": "Gujarati", "q": "સાચી જોડણીવાળુંવાક્ય શોધો:", "options": ["ગાંધીજીએ આજીવન સત્ય અનેઅહિંસાની ઉપાસના કરી.", "ગાંધીજીએ આજીવન સત્ય અનેઅહીંસા હીં ની ઉપાસના કરી.", "ગાધીજીએ આજિવન સત્ય અનેઅહિંસાની ઉપાસના કરી.", "ગાંધીજીએ આજિવન સત્ય અનેઅહીંસા હીં ની ઉપાસના કરી."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 24, "section": "Gujarati", "q": "નીચેઆપેલ વાક્યોમાંથી ભાષાશુદ્ધિની દૃષ્ટિએ સાચુંવાક્ય ઓળખાવો.", "options": ["તો કરે કર્મચારીઓ કામ વફાદારીપૂર્વક પ્રત્યેક કોઈ પરેશા રે ન ન થાય.", "કર્મચારી થાયંકોઈ પરેશા રે ન વફાદારીપૂર્વક કામ પ્રત્યેક કરે તો ન.", "પરિણામ નઈ થાય તો કોઈ પ્રત્યેક કામ વફાદારીપૂર્વક કર્મચારી કરે.રે", "પ્રત્યેક કર્મચારી વફાદારીપૂર્વક કામ કરે તો કોઈ પરેશા રે ન ન થાય."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 25, "section": "Gujarati", "q": "આ સાથેઆપેલ ગુજરાતી વાક્યનો યોગ્ય અંગ્રેજી અનુવાદ ઓળખાવો : મારી કૉલેજ મોટી છે.", "options": ["My college big is.", "My college is big.", "My college are big.", "Mine college is big."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 26, "section": "Gujarati", "q": "&quot;પ્રતિક્રિયા&quot; શબ્દનો સાચો અંગ્રેજી શબ્દ કયો છે?", "options": ["Action", "Reaction", "Cause", "Silence"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 27, "section": "Gujarati", "q": "નીચેનામાંથી સર્વનામ સાથેવિભક્તિનો ઉપયોગ થયો હોય તેવુંવાક્ય શોધો:", "options": ["દયાળુસંતેઆશીર્વાદ આપ્યા.", "ગરમ ચા પીવાથી ગળાનેખૂબ રાહત થાય.", "આ આપણું રાષ્ટ્રગીત છે, તેનુંસન્માન કરો.", "વહાણ કિનારાની આસપાસ ફરતું રહ્યું."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 28, "section": "Gujarati", "q": "નીચેનામાંથી કયો ધ્વનિ સ્વરની શ્રેણીમાંઆવેછે?", "options": ["ક", "ઉ", "ચ", "પ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 29, "section": "Gujarati", "q": "‘ચોર’ શબ્દ બનાવવા માટે યોગ્ય ધ્વનિશ્રેણી પસંદ કરો.", "options": ["ચ્ + ઓ + ર્ + અ", "ચ્ + ઔ + ર્ + અ", "ચ્ + અ + ર્ + ઓ", "ચ્ + ઓ + ર્ + આ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 30, "section": "Gujarati", "q": "સૌથી પહેલા કયો શબ્દ આવશે?", "options": ["ચંદ્ર", "તારો", "સૂર્ય", "ગ્રહ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 31, "section": "General Awareness and Current Affairs", "q": "કયા જૈનજૈ તીર્થંકર સર્પ (સાપ)નાંપ્રતીક સાથેસંકળાયેલા છે?", "options": ["શાંતિનાથ", "પાર્શ્વનાથ", "નેમિનાથ", "મહાવીર સ્વામી"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 32, "section": "General Awareness and Current Affairs", "q": "નીચેનામાંથી કયુંઋગ્વેદિક કાળમાંલગ્નના પ્રચલિત સ્વરૂપનુંશ્રેષ્ઠ વર્ણન કરે છે?", "options": ["બહુપતિત્વ સામાન્ય હતું.", "એક જીવનસાથીની સામાન્ય પ્રથા હતી.", "બહુપત્નીત્વ કે બહુલગ્ન (Polygamy) પ્રથા ફરજિયાત હતી.", "બાળલગ્ન સામાન્ય હતા."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 33, "section": "General Awareness and Current Affairs", "q": "1889 માંલાહોરમાંલાલા હંસરાજ દ્વારા કઈ પહેલ સ્થાપવામાંઆવી હતી?", "options": ["કાંગડી ગુરુકુલ (Kangadi Gurukul)", "દયાનંદ એંગ્એં લો-વૈદિક કોલેજ (Dayanand Anglo-Vedic College)", "રામકૃષ્ણ મિશન (Ramakrishna Mission)", "બેલૂર મઠ (Belur Math)"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 34, "section": "General Awareness and Current Affairs", "q": "નીચેનામાંથી કઈ સંસ્થાની સ્થાપના ગોપાળ કૃષ્ણ ગોખલે (Gopal Krishna Gokhale) દ્વારા 1905 માંકરવામાંઆવી હતી?", "options": ["હોમ રૂલ લીગ", "પુના સાર્વજનિક સભા (Poona Sarvajanik Sabha)", "ડેક્કન એજ્યુકેશન સોસાયટી", "સર્વન્ટ્સ ઓફ ઈન્ડિયા સોસાયટી (Servants of India Society)"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 35, "section": "General Awareness and Current Affairs", "q": "વકીલ કાનૂની સલાહ આપેછે, જ્યારે એક માર્ગદર્શક ભૌતિક વસ્તુઓનુંઉત્પાદન કર્યાવિના મુલાકાતીઓનેમદદ કરે છે. આ પ્રવૃત્તિઓ આર્થિક પ્રવૃત્તિની કઈ<br>વ્યાપક શ્રેણીમાંઆવેછે?", "options": ["તૃતીયક પ્રવૃત્તિ", "દ્વિતીયક પ્રવૃત્તિ", "પ્રાથમિક પ્રવૃત્તિ", "જીવનનિર્વાહ પ્રવૃત્તિ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 36, "section": "General Awareness and Current Affairs", "q": "નીચેનામાંથી કયું, આફ્રિકામાંખનીજ આધારિત ગીચ વસ્તી ધરાવતા પ્રદેશનુંઉદાહરણ છે?", "options": ["સહારાનું રણ", "નાઈલ નદીની ખીણ (Nile Valley)", "કલહરીનું રણ (Kalahari Desert)", "કટાંગા ઝામ્બિ યા કોપર બેલ્ટ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 37, "section": "General Awareness and Current Affairs", "q": "નીચેનામાંથી કયા દબાણ પટ્ટાને &#x27;ડૉલડ્રમ્સ&#x27; (Doldrums) તરીકે પણ ઓળખવામાંઆવેછે?", "options": ["ઉપ-ઉષ્ણકટિબંધીય ઉચ્ચ દબાણ પટ્ટો (Sub-Tropical High-Pressure Belt)", "વિષુવવૃત્તીય લઘુદબાણ પટ્ટો (Equatorial Low-Pressure Belt)", "ઉપ-ધ્રુવીય લઘુદબાણ પટ્ટો (Sub-Polar Low-Pressure Belt)", "ધ્રુવીય ઉચ્ચ દબાણ પટ્ટો (Polar High-Pressure Belt)"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 38, "section": "General Awareness and Current Affairs", "q": "નીચેમાંથી કયુંશહેર વિશ્વ વેપાર સંગઠન (WTO) ના વૈશ્વિક મુખ્ય મથક તરીકે ઓળખાય છે?", "options": ["જીનીવા", "લંડન", "મેડ્રિડ", "વિયેના"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 39, "section": "General Awareness and Current Affairs", "q": "નીચેનામાંથી કયા બંધારણીય સુધારા દ્વારા ભારતમાંપંચાયતી રાજ સંસ્થાઓનેબંધારણીય દરજ્જો આપવામાંઆવ્યો?", "options": ["62મો સુધારો અધિનિયમ", "96મો સુધારો અધિનિયમ", "74મો સુધારો અધિનિયમ", "73મો સુધારો અધિનિયમ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 40, "section": "General Awareness and Current Affairs", "q": "ભારતીય બંધારણ હેઠળ પંચાયતનો સામાન્ય કાર્યકાળ કેટલો હોય છે?", "options": ["ચાર વર્ષ", "પાંચ વર્ષ", "છ વર્ષ", "સાત વર્ષ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 41, "section": "General Awareness and Current Affairs", "q": "ભારતીય બંધારણના કયા અનુચ્છેદ (Article) હેઠળ રાષ્ટ્રપતિ વડાપ્રધાનની નિમણૂક કરે છે?", "options": ["અનુચ્છેદ 53", "અનુચ્છેદ 74", "અનુચ્છેદ 75", "અનુચ્છેદ 78"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 42, "section": "General Awareness and Current Affairs", "q": "1991માંદાખલ કરવામાંઆવેલા નાણાકીય સુધારાઓના ભાગરૂપેકયો કર ક્રમશઃ ઘટાડવામાંઆવ્યો હતો?", "options": ["કોર્પોરેશનરે કર", "કસ્ટમ ડ્યુટી", "પ્રોપર્ટી કર", "કૃષિ કર"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 43, "section": "General Awareness and Current Affairs", "q": "ગુડ્સ એન્ડ સર્વિસીસ ટેક્સ (GST) ના મુખ્ય ઉદ્દેશ્યોમાંથી એક નીચેનામાંથી શું સ્થાપિત કરવાનો છે?", "options": ["વન નેશન, વન ટેક્સ, અનેવન માર્કેટ", "વન નેશન, વન બેંક, અનેવન રેગ્રેયુલેટર", "વન નેશન, વન લાયસન્સ, અનેવન ઈન્ડસ્ટ્રી", "વન નેશન, વન બજેટજે, અનેવન મિનિસ્ટ્રી"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 44, "section": "General Awareness and Current Affairs", "q": "જ્યારે કોઈ ખેડૂત એક જ જમીન પર ઘઉંના બદલેડાંગરનુંઉત્પાદન કરવાનુંપસંદ કરે છે, ત્યારે વૈકલ્પિક ખર્ચશુંછે?", "options": ["બિયારણ અનેખાતરોનો ખર્ચ", "ડાંગરની ખેતીમાંશારીરિક શ્રમ", "ડાંગરના ઉત્પાદનમાંથી થતી આવક", "ઘઉંના ઉત્પાદનમાંથી જતી કરવી પડેલી આવક"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 45, "section": "General Awareness and Current Affairs", "q": "મોગલ સ્થાપત્યકલામાંહુમાયુના મકબરા અનેતાજમહાલ જેવા જે મુખ્ય મકબરાઓની રચનામાંબગીચાઓ (બાગ) અનેજળ તત્ત્વો/જળાશયોનો સમાવેશ શા<br>માટે કરવામાંઆવતો હતો?", "options": ["સ્મારકની આસપાસ કૃષિ ખેતીનેપ્રોત્સાહન આપવા માટે", "સ્વર્ગ (જન્નત)નુંપ્રતીક દર્શાવવા અનેદફનાવવામાંઆવેલી વ્યક્તિની પ્રતિષ્ઠા (મોભો) પ્રગટ કરવા માટે", "હવાની અવરજવર (વેન્ટિ લેશન) સુધારવા અનેઆસપાસની આબોહવાનેનિયંત્રિત કરવા માટે", "નિયમિત ધાર્મિક વિધિઓ અનેસમારંભોનુંઆયોજન સરળ બનાવવા માટે"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 46, "section": "General Awareness and Current Affairs", "q": "ઓડિસી નૃત્યની કઈ મુદ્રા (posture) તેના લાલિત્યપૂર્ણશારીરિક વળાંક અનેશિલ્પ સમાન દેખાવ માટે જાણીતી છે?", "options": ["ત્રિભંગ મુદ્રા", "ચૌકા મુદ્રા", "નાટ્યારમ્ભ મુદ્રા", "સમપાદ મુદ્રા"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 47, "section": "General Awareness and Current Affairs", "q": "વ્યાકરણશાસ્ત્રી પાણિની દ્વારા કઈ ભાષાનેક્રમશઃ પ્રમાણિત કરવામાંઆવી, જે ધર્મ, તત્ત્વજ્ઞાન અનેશિક્ષણની ભાષા બની હતી?", "options": ["પાલી", "તમિલ", "સંસ્કૃત", "તેલુગુ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 48, "section": "General Awareness and Current Affairs", "q": "બીજ વાવતા પહેલાંમાટીનેપોચી (loosening) અનેઉપર-નીચેકરવાની (turning) પ્રક્રિયાનેશુંકહેવામાંઆવેછે?", "options": ["ખેતર (field)ની સિંચાઈ", "પાકની લણણી/ હાર્વેસ્ટિંગ (Harvesting)", "ભૂમિ/ માટીનેતૈયાર કરવી (Preparation of soil)", "ઉત્પાદનનો સંગ્રહ (Storage of produce)"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 49, "section": "General Awareness and Current Affairs", "q": "ધાતુનુંબાહ્ય આવરણ ધરાવતા વિદ્યુત ઉપકરણોનેઅર્થવાયર સાથેશા માટે જોડવામાંઆવેછે?", "options": ["ઉપકરણ દ્વારા વપરાતો વિદ્યુત પાવર વધારવા માટે", "લીકેજ વિદ્યુતપ્રવાહનેસુરક્ષિત રીતેવહેવા માટે ઓછા અવરોધવાળો માર્ગપૂરો પાડવા માટે", "ઉપકરણનેપૂરો પાડેલો ઓપરેટિંરે ટિંગ વોલ્ટેજ ઘટાડવા માટે", "ઉપયોગ દરમિયાન ઉપકરણમાંથી વહેતો વિદ્યુતપ્રવાહ વધારવા માટે"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 50, "section": "General Awareness and Current Affairs", "q": "કોઈ વ્યક્તિ મજબૂત (જડ) દીવાલનેધક્કો મારે ત્યારે દીવાલ પર કોઈ કાર્યથતુંન હોવા છતાં, તેવ્યક્તિ શા માટે થાક અનુભવેછે?", "options": ["દિવાલ ઊર્જાસંગ્રહ કરે છે.", "સ્નાયુઓ ઊર્જાનો વપરાશ કરે છે.", "દિવાલ થોડી ખસેછે.", "લાગુકરેલું રે બળ શૂન્ય થઈ જાય છે."], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 51, "section": "General Awareness and Current Affairs", "q": "ગુજરાત સરકારના વિકાસ કાર્યક્રમ 2026-27 મુજબ, ફળો અનેશાકભાજીના ઉત્પાદનમાંગુજરાતનુંઅગ્રણી સ્થાન મુખ્યત્વેકયા ક્ષેત્રના વિકાસ દ્વારા પ્રાપ્ત<br>થયુંછે?", "options": ["ડેરી ક્ષેત્ર", "બાગાયતી પ્રવૃત્તિઓ", "મત્સ્યઉદ્યોગ ક્ષેત્ર", "ટેક્સટાઇલ ક્ષેત્ર"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 52, "section": "General Awareness and Current Affairs", "q": "2026 માંવડોદરા ખાતેયોજાયેલ વાઇબ્રન્ટ ગુજરાત પ્રાદેશિક પરિષદ (Vibrant Gujarat Regional Conference) દરમિયાન iNDEXTb નેકોના માટે ગિનિસ<br>વર્લ્ડ રેકો રે ર્ડ્સનુંપ્રમાણપત્ર આપવામાંઆવ્યુંહતું?", "options": ["સૌથી વધુસંખ્યામાંપ્રદર્શકો (exhibitors) ની નોંધનોં ણી કરવા બદલ", "આંતરરાષ્ટ્રી ય વેપાર શિખર સંમેલન (trade summit) નુંઆયોજન કરવા બદલ", "ઔદ્યોગિક કોરિડોર (industrial corridor) ની સ્થાપના કરવા બદલ", "સ્ટાર્ટઅપ ઇન્ક્યુબેશન પ્રોગ્રામ (startup incubation programme) શરૂ કરવા બદલ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 53, "section": "General Awareness and Current Affairs", "q": "4 જૂન 2026 ના રોજ પ્રથમ &#x27;વિશ્વ યોગાસન ચેમ્પિયનશિપ 2026&#x27; નુંઉદ્ઘાટન ક્યાંકરવામાંઆવ્યુંહતું?", "options": ["નવી દિલ્હી", "બેંગલુરુ", "અમદાવાદ", "ચેન્નાઈ"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 54, "section": "General Awareness and Current Affairs", "q": "2026 ના T20 વર્લ્ડ કપમાં, સેમી-ફાઇનલ અનેફાઇનલમાંતેમના દ્વારા કરવામાંઆવેલ મહત્વપૂર્ણરનના કારણેકોણે &#x27;પ્લેયર ઓફ ધ ટુર્નામેન્ટ&#x27; ખિતાબ જીત્યો<br>હતો?", "options": ["અભિષેક શર્મા", "ઇશાન કિશન", "સૂર્યકુમાર યાદવ", "સંજુ સેમસન"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 55, "section": "General Awareness and Current Affairs", "q": "નીચેનામાંથી કયા મંત્રાલયે 12 જૂન 2026ના રોજ જાહેર પરામર્શમાટે ટેલિકમ્યુનિકેશન્સ (ટેલિવિઝન, રેડિરે યો એન્ડ એસોસિએટેડ સર્વિસીસ) રૂલ્સ, 2026નો<br>મુસદ્દો બહાર પાડ્યો હતો?", "options": ["માહિતી અનેપ્રસારણ મંત્રાલય", "ઇલેક્ટ્રો નિક્સ એન્ડ ઇન્ફર્મેશન ટેક્નોલોજી મંત્રાલય", "કમ્યુનિકેશન્સ મંત્રાલય", "વિજ્ઞાન અનેટેક્નોલોજી મંત્રાલય"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 56, "section": "General Awareness and Current Affairs", "q": "&#x27;જન વિશ્વાસ (જોગવાઈઓનુંસુધારો) વિધેયક, 2026&#x27; નો કયો સિદ્ધાંત પ્રથમ વખતની અનેનાની ભૂલોનેચેતવણીઓ દ્વારા ઉકેલવા પર ધ્યાન કેન્દ્રિ ત કરે છે?", "options": ["ડાયનેમિક પેનલ્ટી ફ્રેમવર્ક (Dynamic Penalty Framework)", "ફાસ્ટર એન્ડ ફેર રિઝોલ્યુશન (Faster and Fair Resolution)", "વોર્નિંગ બિફોર પનિશમેન્ટ (Warning before Punishment)", "પ્રપોશનેટ પેનલ્ટીઝ (Proportionate Penalties)"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 57, "section": "General Awareness and Current Affairs", "q": "હેલ્થકેરમાં AI પરના PIB બેકગ્રાઉન્ડર અનુસાર (માર્ચ 2026), ટ્યુબરક્યુલોસિસ (TB) સંભાળના કયા તબક્કાનેસુધારવા માટે AI નેહાઈલાઈટ કરવામાં<br>આવ્યુંછે?", "options": ["રસી (Vaccine)નુંઉત્પાદન", "વહેલી પારખ (detection) અનેસ્ક્રિનિંગ", "બ્લડ ગ્રૂપ (Blood group)ની ઓળખ", "તબીબી વીમાની મંજૂરી (approval)"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 58, "section": "General Awareness and Current Affairs", "q": "&#x27;રિન્યુએબલ કેપેસિટી સ્ટેટિસ્ટિક્સ 2026&#x27; (Renewable Capacity Statistics 2026) ના અહેવાલ મુજબ, કયો દેશ સ્થાપિત રિન્યુએબલ એનર્જી ક્ષમતામાં<br>વિશ્વમાંઅગ્રેસર છે?", "options": ["ચીન", "નાઇજર", "નેપાળ", "ભારત"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 59, "section": "General Awareness and Current Affairs", "q": "24 જાન્યુઆરીના રોજ વૈશ્વિક સ્તરે ઉજવવામાંઆવેલા &#x27;આંતરરાષ્ટ્રી ય શિક્ષણ દિવસ 2026 (International Day of Education 2026)&#x27; ની થીમ (Theme) શું<br>હતી?", "options": ["શિક્ષણમાંપરિવર્તન લાવવામાંયુવાનોની ભૂમિકા (The role of youth in transforming education)", "યુવા નેતૃત્વ મારફતેશિક્ષણ/ અધ્યયનનુંભવિષ્ય (The future of learning through youth leadership)", "શિક્ષણનેનવું સ્વરૂપ આપવામાંયુવાનોનુંમહત્વ (The importance of youth in reshaping education)", "શિક્ષણના સહ-સર્જનર્જ માંયુવાનોની શક્તિ/ સામર્થ્ય (The power of youth in co-creating education)"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 60, "section": "General Awareness and Current Affairs", "q": "યુએન વિશ્વ મહાસાગર દિવસ 2026 (UN World Oceans Day 2026)ની સત્તાવાર થીમ શુંહતી?", "options": ["રિસ્ટોર અવર ઓશન: બિલ્ડીંગડીં અ સસ્ટેનેબલ બ્લુફ્યુચર અહેડ (Restore Our Ocean: Building a Sustainable Blue Future Ahead)", "રિઇમેજિન: બિયોન્ડ ધ વર્લ્ડ વી નો, એ ન્યૂરિલેશનશીપ વિથ અવર ઓશન (Reimagine: Beyond the world we know, a new relationship with our ocean)", "પ્રોટેક્ટિં ગ મરીન લાઇફ: ઓશન ફોર ફ્યુચર જનરેશન્સ રે એન્ડ બ્લુફ્યુચર (Protecting Marine Life: Oceans for Future Generations and Blue Future)", "ઓશન એક્શન નાઉ: સેફગાર્ડિંગ ધ પ્લેનેટ્સ બ્લુહાર્ટ (Ocean Action Now: Safeguarding the Planet’s Blue Heart)"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 61, "section": "Quantitative Aptitude", "q": "", "options": ["3", "27", "81", "9"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 62, "section": "Quantitative Aptitude", "q": "If the seven-digit number 4x532y6, where x and y are digits, is completely divisible by 72, what is the maximum possible value of 2x + 3y?", "options": ["15", "19", "38", "41"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 63, "section": "Quantitative Aptitude", "q": "In a city council election, Candidate X received 55% of the 80% voter turnout. If there are 2000 eligible voters, how many votes did Candidate X<br>receive?", "options": ["850", "860", "870", "880"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 64, "section": "Quantitative Aptitude", "q": "A company’s revenue was increased by 15% and then decreased by 15% the following year. If the original revenue was ₹40,000, what is the<br>revenue after the two changes?", "options": ["₹39,100", "₹46,000", "₹40,000", "₹34,000"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 65, "section": "Quantitative Aptitude", "q": "A laptop is purchased for ₹5,000, sold at a profit of ₹400, and then resold at a loss of ₹300 by the next owner. What is the final selling price?", "options": ["₹5,400", "₹4,700", "₹5,100", "₹5,700"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 66, "section": "Quantitative Aptitude", "q": "A merchant buys 10 kg of apples for a total of ₹400 and sells them for a total of ₹450. What is the percentage profit?", "options": ["12.5%", "10.5%", "9.5%", "8.5%"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 67, "section": "Quantitative Aptitude", "q": "A trader buys 10 pens for ₹200 and 5 notebooks for ₹150. If he sells all pens at ₹25 each and all notebooks at ₹40 each, what is his overall<br>percentage profit? (Rounded off to two decimal places)", "options": ["45.12%", "28.57%", "35.09%", "20.33%"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 68, "section": "Quantitative Aptitude", "q": "If the first three terms of a proportion are 7, 21, and 14, what is the fourth proportional?", "options": ["36", "42", "48", "30"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 69, "section": "Quantitative Aptitude", "q": "A solution contains salt and water in the ratio 1:4. If the solution contains 40 ml of water, how much salt is present?", "options": ["10 ml", "12 ml", "16 ml", "8 ml"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 70, "section": "Quantitative Aptitude", "q": "If the mean proportional between (y + 1) and (y + 16) is 10, what is the value of y (y &gt; 0)?", "options": ["2", "4", "6", "8"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 71, "section": "Quantitative Aptitude", "q": "A tank holds 1200 liters of water. If a pipe fills it at a rate of 200 liters per hour, how long will it take to fill the tank completely?", "options": ["8 hours", "6 hours", "4 hours", "5 hours"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 72, "section": "Quantitative Aptitude", "q": "If E and F can finish a piece of work together in 7 days and E alone does it in 14 days, how many days will F alone need to complete the work?", "options": ["21", "7", "10", "14"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 73, "section": "Quantitative Aptitude", "q": "A pipe can fill a tank in 16 hours, but a leak at the bottom can empty the tank in 32 hours. If both are open, how long will it take to fill the tank?", "options": ["32 hours", "20 hours", "48 hours", "24 hours"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 74, "section": "Quantitative Aptitude", "q": "A boat covers 12.8 km downstream in 1 hour and 7.2 km upstream in 1 hour. What is the speed of the boat in still water?", "options": ["10 km/hr", "13 km/hr", "12 km/hr", "16 km/hr"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 75, "section": "Quantitative Aptitude", "q": "If the speed of a boat in still water is 10 km/h and it takes 2 hours to travel a distance downstream where the stream flows at 2 km/h, what is the<br>total distance covered?", "options": ["16 km", "20 km", "24 km", "22 km"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 76, "section": "Quantitative Aptitude", "q": "A smart city taxi travels 20 km at x km/h and the next 30 km at 60 km/h. If its average speed for the entire 50 km journey is 50 km/h, then find the<br>value of x.", "options": ["30", "36", "40", "48"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 77, "section": "Quantitative Aptitude", "q": "Five friends scored 80, 75, 90, 85, and 70 in a test. What is the arithmetic mean score?", "options": ["80", "82", "75", "78"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 78, "section": "Quantitative Aptitude", "q": "A teacher recorded the scores of 7 students on a quiz: 12, 14, 15, 15, 16, 17, 19. What is the mode of the scores?", "options": ["12", "16", "15", "17"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 79, "section": "Quantitative Aptitude", "q": "Calculate the simple interest on ₹7,300 at 7% per annum after 3 years.", "options": ["₹1,440", "₹1,800", "₹1,533", "₹1,663"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 80, "section": "Quantitative Aptitude", "q": "An amount of ₹5,000 is lent at 8% per annum for 2 years. What is the difference between the compound interest (compounded annually) and<br>simple interest for the period?", "options": ["₹30", "₹31", "₹32", "₹33"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 81, "section": "Quantitative Aptitude", "q": "If ₹4,000 is invested at an interest rate of 5% per annum compounded annually for 2 years, find the compound interest.", "options": ["₹400", "₹410", "₹430", "₹420"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 82, "section": "Quantitative Aptitude", "q": "Tom is twice as old as Jerry. If the sum of their present ages is 18 years, how old is Tom?", "options": ["6 years", "9 years", "12 years", "10 years"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 83, "section": "Quantitative Aptitude", "q": "Two quadratic equations x2<br> - 5x + 6 = 0 and kx2<br> + (k-1)x + 2 = 0 have exactly one root in common. If the common root is 3, what is the value of<br>k?", "options": ["4410098208109.", "4410098208111.", "Option 3", "Option 4"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 84, "section": "Quantitative Aptitude", "q": "Let one root of x2<br> - 2x - 8 = 0 be common with the equation x2+ mx + 8 = 0. What could be the value of m?", "options": ["m = -4 or m = 4", "m = -5 or m = 5", "m = -6 or m = 6", "m = -7 or m = 7"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 85, "section": "Quantitative Aptitude", "q": "The coordinates of the midpoint of the line segment joining the points with coordinates (2, 3) and (8, k) are (5, 6). What is the value of k?", "options": ["8", "6", "9", "12"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 86, "section": "Quantitative Aptitude", "q": "A sphere has radius 10 cm. Its radius is increased by 20%. By what percentage does its surface area increase?", "options": ["20%", "40%", "44%", "48%"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 87, "section": "Quantitative Aptitude", "q": "A square field and a rectangular field have the same perimeter. The square has a side of 12 m and the rectangle has a width of 10 m. What is the<br>length of the rectangle?", "options": ["18 m", "12 m", "14 m", "16 m"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 88, "section": "Quantitative Aptitude", "q": "A hemispherical tank has an internal radius of 14 cm and is completely filled with water. The water from this tank is poured into conical cups,<br>each with a base radius of 7 cm and height 6 cm. How many such conical cups are required to completely empty the tank?", "options": ["15", "17", "19", "21"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 89, "section": "Quantitative Aptitude", "q": "A building is 15 meters tall. From a point on the ground, the angle of elevation to the top of the building is 45°. How far is the point from the base<br>of the building (in meters)?", "options": ["10 meters", "20 meters", "30 meters", "15 meters"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 90, "section": "Quantitative Aptitude", "q": "If tan θ = 3/4, what is the value of sin θ?", "options": ["4410098220805.", "4410098220807.", "Option 3", "Option 4"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 91, "section": "Reasoning", "q": "In a row of 74 students facing north, Mr. Ikanea is 24th from the left end. If Mr. Zyad is 21st to the right of Mr. Ikanea, what is Mr. Zyad&#x27;s<br>position from the right end of the line?", "options": ["29th", "30th", "31st", "32nd"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 92, "section": "Reasoning", "q": "Seven friends G, H, I, B, C, D and E are sitting around a circular table facing the center of the table. Only two people sit between E and D when<br>counted from the left of D. C sits third to the left of G. I sits to the immediate right of G. I sits second to the left of E. B is not an immediate<br>neighbor of C.Who sits third to the right of H?", "options": ["B", "G", "I", "E"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 93, "section": "Reasoning", "q": "Six friends B, C, D, E, F and R are sitting in a row facing north. Only E sits to the left of B. Only four people sit between E and C. Only F sits<br>between D and R, and D is not an immediate neighbor of C. How many people sit between E and R?", "options": ["One", "Two", "Three", "Four"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 94, "section": "Reasoning", "q": "Six boxes A, B, C, D, E, and F are kept one over the other but not necessarily in the same order. A is kept third from the bottom. Only two boxes<br>are kept between A and C. F is kept immediately below D. Only two boxes are kept between B and F. D is kept immediately below A. Which box<br>is second from the top?", "options": ["B", "D", "F", "E"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 95, "section": "Reasoning", "q": "Each of A, B, C, D, E, F, and G has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. Exactly 5 people have<br>an exam between C and D. Exactly 3 people have an exam between A and B. G has an exam immediately after F and E has an exam immediately before F. A<br>and C have their exams before F. Who has an exam on Monday?", "options": ["C", "A", "E", "G"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 96, "section": "Reasoning", "q": "D, E, F, X, Y and Z live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number<br>2 and so on till the topmost floor is numbered 6.<br>D lives immediately above X. Only two people live between E and X. E lives on an odd numbered floor. F lives immediately below Z.<br>How many people live between Y and Z?", "options": ["One", "Two", "Three", "Four"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 97, "section": "Reasoning", "q": "Select the correct option that indicates the arrangement of the following words in a logical and meaningful order.<br>1. Terabyte<br>2. Megabyte<br>3. Bit<br>4. Kilobyte<br>5. Gigabyte", "options": ["3, 1, 2, 4, 5", "4, 3, 1, 5, 2", "5, 3, 4, 2, 1", "3, 4, 2, 5, 1"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 98, "section": "Reasoning", "q": "Choose the option in which all the details of the given name and address are correctly reproduced<br>Mr. Rajesh P. Malhotra<br>House No. C-27, Green Park Extension,<br>Aurobindo Marg, Nashik, Maharashtra – 422005", "options": ["Mr. Rajesh P. Malhotra, House No. C-27, Green Park Extension, Aurobindo Marg, Nashik, Maharashtra – 422005", "Mr. Rajesh P. Malhotra, House No. C-27, Green Park Extension, Aurobindo Marg, Nashik, Maharashtra – 420005", "Mr. Rajesh R. Malhotra, House No. C-27, Green Park Extension, Aurobindo Marg, Nashik, Maharashtra – 422005", "Mr. Rajesh P. Malhotra, House No. C-27, Green Park Extension, Aurobindo Maarg, Nashik, Maharashtra – 422005"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 99, "section": "Reasoning", "q": "Select the correct option that indicates the arrangement of the following words in a logical and meaningful order.<br>1. Gram<br>2. Microgram<br>3. Kilogram<br>4. Milligram<br>5. Quintal", "options": ["2, 1, 3, 5, 4", "2, 4, 1, 3, 5", "4, 3, 1, 5, 2", "3, 2, 1, 4, 5"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 100, "section": "Reasoning", "q": "Each letter in the word PRANKED is arranged in the English alphabetical order. How many letters are there in the English alphabetical order<br>between the letter which is third from the left and the one which is third from the right in the new letter cluster thus formed?", "options": ["4", "3", "5", "8"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 101, "section": "Reasoning", "q": "Select the correct option that indicates the arrangement of the following words in a logical and meaningful order.<br>1. Teaspoon<br>2. Cup<br>3. Tablespoon<br>4. Drop<br>5. Jug", "options": ["5, 3, 4, 2, 1", "4, 3, 1, 5, 2", "4, 1, 3, 2, 5", "1, 3, 2, 4, 5"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 102, "section": "Reasoning", "q": "Select the correct option that indicates the arrangement of the following words in a logical and meaningful order<br>1. Retirement<br>2. Appointment<br>3. Promotion<br>4. Interview<br>5. Application", "options": ["5, 4, 2, 3, 1", "5, 1, 2, 3, 4", "3, 4, 2, 5, 1", "5, 1, 4, 3, 2"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 103, "section": "Reasoning", "q": "This question is based on the five, three-digit numbers given below.<br>(Left) 621 354 487 219 563 (Right)<br>(Example- 697 First digit = 6, second digit = 9 and third digit = 7)<br>What will be the resultant if third digit of the highest number is added to the second digit of lowest number?", "options": ["6", "4", "3", "2"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 104, "section": "Reasoning", "q": "This question is based on the five, three-digit numbers given below.<br>(Left) 215 786 429 775 235 (Right)<br>(Example- 697 – First digit = 6, second digit = 9 and third digit = 7)<br>What will be the resultant if third digit of the highest number is added to the first digit of lowest number?", "options": ["11", "8", "7", "9"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 105, "section": "Reasoning", "q": "This question is based on the following words<br>(LEFT) CUP WAG OUT NOT (RIGHT)<br>How many letters are there between first letter of first word from the right and second letter of second word from the left as per English<br>alphabetical order?", "options": ["12", "11", "13", "15"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 106, "section": "Reasoning", "q": "Each letter in the word NICKEL is changed to the letter immediately succeeding it in the English alphabetical order and then all the letters thus<br>formed are arranged in the English alphabetical order. Which of the following letters will be fourth from the left in the new group of letters thus<br>formed?", "options": ["M", "L", "J", "F"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 107, "section": "Reasoning", "q": "The position(s) of how many letters will remain unchanged if each letter in the word MODULAR is arranged in alphabetical order?", "options": ["2", "3", "1", "0"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 108, "section": "Reasoning", "q": "Each letter in the word VORTEXY is arranged in the English alphabetical order. How many letters are there in the English alphabetical order<br>between the letter which is second from the left and the one which is fourth from the right in the new letter cluster thus formed?", "options": ["5", "4", "3", "7"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 109, "section": "Reasoning", "q": "If 8th July 2014 was a Friday then what will be the day of the week on 8th September 2014?", "options": ["Monday", "Tuesday", "Wednesday", "Thursday"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 110, "section": "Reasoning", "q": "If 6 May 1981 was Wednesday then what was the day of the week on 7 May 1984?", "options": ["Thursday", "Saturday", "Monday", "Friday"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 111, "section": "Reasoning", "q": "An accurate clock shows 3:00 pm. By how many degrees will the hour hand rotate when the clock shows 9:30 pm?", "options": ["30 degrees", "90 degrees", "195 degrees", "120 degrees"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 112, "section": "Reasoning", "q": "In a row of 26 people facing north, Vidhi is 9th from the right end. If Meera is 4th to the left of Vidhi, ________ is Meera&#x27;s position from the left<br>end of the line.", "options": ["11th", "12th", "13th", "14th"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 113, "section": "Reasoning", "q": "Refer to the following letter, symbol series and answer the question.<br>(Left) E Y V H @ W % X C E Z F U B C $ @ # C T D £ (Right)<br>If all the letters are dropped from the series, which of the following will be fifth from the right?", "options": ["%", "@", "#", "$"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 114, "section": "Reasoning", "q": "Refer to the following letter series and answer the question. Counting to be done from left to right only.<br>(Left) L N D E R H K U O L S W U I F R G A X C V U S A (Right)<br>How many such consonants are there, each of which is immediately preceded by a consonant and also immediately followed by a consonant?", "options": ["Four", "Seven", "Eight", "Five"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 115, "section": "Reasoning", "q": "Refer to the following letter, symbol series and answer the question.<br>(Left) @ &amp; F R W * C C X % U D R T C V * Ω G N £ &amp; (Right)<br>If all the letters are dropped from the series, which of the following will be fourth from the right?", "options": ["&amp;", "%", "@", ""], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 116, "section": "Reasoning", "q": "Refer to the following number, symbol series and answer the question. Counting to be done from left to right only. (all numbers are single digit<br>numbers only)<br>(Left) 5 ∞ Ω ¥ 6 2 6 8 ∞ 4 $ ≥ ¥ $ ≠ 6 ∆ ∞ ÷ 9 Ω (Right)<br>How many such symbols are there each of which is immediately preceded by a number and also immediately followed by a number?", "options": ["Four", "Three", "Two", "One"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 117, "section": "Reasoning", "q": "Refer to the following letter, symbol series and answer the question. Counting to be done from left to right only.<br>(Left) P Y X K &amp; X K L W P Ω C * A &amp; F Y J % T P X (Right)<br>How many such symbols are there each of which is immediately preceded by a letter and also immediately followed by a symbol?", "options": ["Three", "Two", "None", "One"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 118, "section": "Reasoning", "q": "In a certain code language,<br>A+ B means ‘A is the husband of B’<br>A – B means ‘A is the sister of B’<br>A x B means ‘A is the daughter of B’<br>A ÷ B means ‘ A is the wife of B’<br>Based on the above, how is L related to P if ‘ L + M - N × O ÷ P’?", "options": ["Father&#x27;s father", "Father&#x27;s mother", "Daughter&#x27;s husband", "Daughter&#x27;s son"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 119, "section": "Reasoning", "q": "T is the father&#x27;s brother of S. Q is the father of T. R is the son of Q. R is the ____ of T. Fill in the given blank.", "options": ["Father", "Son", "Brother", "Husband"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 120, "section": "Reasoning", "q": "In a certain code language, ‘CORN’ is coded as ‘6485’ and ‘NEAT’ is coded as ‘5721’. What is the code for ‘N’ in the given code language?", "options": ["5", "4", "8", "2"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 121, "section": "Reasoning", "q": "In this question, a group of number/symbol is coded using letter codes as per the codes given below and the conditions which follow. The correct<br>combination of codes following the conditions is your answer. If none of the conditions follow, then codes for the respective Number/Symbol to<br>be followed directly as given in the table.<br>Number<br>/<br>Symbol<br>! $ 3 * 2 # 7 6 &amp; 4 9 @ % 8<br>Code W V M D J L P R O K Q G B N<br>Conditions –<br>(i) If the first element is a symbol and the last element is a number, interchange the codes of the first and last elements.<br>(ii) If the first element is an odd number and the last element is an even number, code both first and last elements as ©.<br>(iii) If both second and third elements are perfect squares, code the third element using the code of the second element.<br>What is the code for the following group of number-symbols?<br>2%*$#", "options": ["JBDVD", "PBDVL", "JBDVL", "JBOVL"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 122, "section": "Reasoning", "q": "In this question, a group of number/symbol is coded using letter codes as per the codes given below and the conditions which follow. The correct<br>combination of codes following the conditions is your answer. If none of the conditions follow, then codes for the respective Number/Symbol to<br>be followed directly as given in the table.<br>Number/Symnol 1 @ # 2 3 % 5 &amp; 7 6 + ? 9 !<br>Code K M N H G J A I U P B Q Z T<br>Conditions –<br>(i) If the first element is a symbol and the last element is a number, interchange the codes of the first and last elements.<br>(ii) If the first element is an odd number and the last element is an even number, code both first and last elements as ©.<br>(iii) If both second and third elements are perfect squares, code the third element using the code of the second element.<br>What is the code for the following group of number-symbols?<br>?+%&amp;9", "options": ["ZBJIQ", "ZBJIN", "ABJIQ", "ZBJIP"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 123, "section": "Reasoning", "q": "Mr. Ivan starts from Point A and drives 21 km towards South. He then takes a right turn, drives 26 km, then turns right and drives 24 km. He then<br>takes a right turn and drives 33 km. He takes a final right turn, drives 3 km and stops at Point P. How far (shortest distance) and towards which<br>direction should he drive in order to reach Point A again? (All turns are 90 degree turns only, unless specified.)", "options": ["3 km to the West", "7 km to the West", "21 km to the North", "33 km to the East"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 124, "section": "Reasoning", "q": "Yatin starts from Point Y and drives 45 km towards the South. He then takes a left turn, drives 89 km, then turns right and drives 29 km. He then<br>takes a right turn and drives 37 km. He takes a right turn and drives 74 km to stop at Point Z. How far (shortest distance) and towards which<br>direction should he drive in order to reach Point Y again? (All turns are 90 degree turns only, unless specified.)", "options": ["57 km towards east", "52 km towards west", "55 km towards west", "56 km towards east"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 125, "section": "Reasoning", "q": "Five people F, U, V, W and Y scored different marks. Only F has scored more than U. Y has scored less than W but more than V.<br>____ has scored the third highest marks.", "options": ["F", "U", "W", "V"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 126, "section": "Reasoning", "q": "A, B, C, D, E and F each scored different marks. Only three people scored more than A. No one scored less than F. B scored more than E but was<br>not the top scorer. C did not score more than E. How many people scored more than E?", "options": ["Three", "One", "Two", "Four"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 127, "section": "Reasoning", "q": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to<br>answer the question. Read both the statements and decide the appropriate answer. Use the standard calendar rules and determine whether the<br>statements are sufficient to answer the question.<br>Question: 1 January of year X is a Tuesday. On which day of the week will 1 September fall?<br>Statement I: The total number of days from January to August is 243.<br>Statement II: August of year X has 31 days.", "options": ["Data in Statement I alone is sufficient to answer the question while data in statement II is not", "Data in Statement II alone is sufficient to answer the question while data in statement I is not", "Both statements I and II together (but neither statement I nor II alone is sufficient) are sufficient to answer the question", "Data in statements I and II together are NOT sufficient to answer the question"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 128, "section": "Reasoning", "q": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements<br>are sufficient to answer the question. Read both the statements and decide the appropriate answer.<br>Among 5 poles, A,W,V,G and E each having a different height, which pole is the tallest?<br>(I)G is taller than W. W is taller than E<br>(II)E is shorter than A but taller than V", "options": ["Both statements I and II together are NOT sufficient to answer the question", "Both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question.", "Data in Statement II alone is sufficient to answer the question while data in statement I is not", "Data in Statement I alone is sufficient to answer the question while data in statement II is not"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 129, "section": "Reasoning", "q": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements<br>are sufficient to answer the question. Read both the statements and decide the appropriate answer.<br>Question: What is the code for &quot;Mango&quot;?<br>(I): &quot;Mango Butter&quot; is coded as &quot;ze ki&quot;.<br>(II): &quot;Butter Jam&quot; is coded as &quot;ki po&quot;.", "options": ["Data in Statement I alone is sufficient to answer the question while data in statement II is not", "Data in Statement II alone is sufficient to answer the question while data in statement I is not", "Both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question", "Both statements I and II together are NOT sufficient to answer the question"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 130, "section": "Reasoning", "q": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements<br>are sufficient to answer the question. Read both the statements and decide the appropriate answer.<br>Five people live on different floors of a five-storey building. The ground floor is numbered 1 and the top floor is numbered 5. Who lives on floor<br>3?<br>Statement I: X lives on floor 1, and Y lives immediately above Z.<br>Statement II: P lives immediately below Q, and Q lives above Y.", "options": ["Both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question", "Both statements I and II together are NOT sufficient to answer the question", "Data in Statement II alone is sufficient to answer the question while data in statement I is not", "Data in Statement I alone is sufficient to answer the question while data in statement II is not"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 131, "section": "Reasoning", "q": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to<br>answer the question. Read both the statements and decide the appropriate answer.<br>Question:<br>Five people, P, Q, R, S and T, live on different floors of a five-storey building. The ground floor is numbered 1 and the top floor is numbered 5.<br>Who lives on the top floor?<br>Statement I: R lives on floor 2. P lives immediately above Q.<br>Statement II: S lives immediately below R. T lives above P.", "options": ["Data in both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question", "Data in both statements I and II together are NOT sufficient to answer the question", "Data in statement I alone is sufficient to answer the question while data in statement II is not", "Data in statement II alone is sufficient to answer the question while data in statement I is not"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 132, "section": "Reasoning", "q": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements<br>are sufficient to answer the question. Read both the statements and decide the appropriate answer.<br>How is Q related to R?<br>Statement I: Q is the son of S. S is the sister of T.<br>Statement II: R is the daughter of U. U is the brother of V.", "options": ["Both statements I and II together are NOT sufficient to answer the question", "Both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question", "Data in Statement II alone is sufficient to answer the question while data in statement I is not", "Data in Statement I alone is sufficient to answer the question while data in statement II is not"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 133, "section": "Reasoning", "q": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to<br>answer the question. Read both the statements and decide the appropriate answer.<br>Quetsion:<br>In which direction is point B with respect to point A?<br>Statement I: B is 12 m to the north of A.<br>Statement II: The shortest distance between A and B is 12 m", "options": ["Data in statement I alone is sufficient to answer the question while data in statement II is not", "Data in statement II alone is sufficient to answer the question while data in statement I is not", "Data in both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question", "Data in both statements I and II together are NOT sufficient to answer the question"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 134, "section": "Reasoning", "q": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to<br>answer the question. Read both the statements and decide the appropriate answer. Use the standard calendar rules and determine whether the<br>statements are sufficient to answer the question.<br>Question: 1 January of year X is a Monday. On which day of the week will 1 August fall?<br>Statement I: The total number of days from January to July is 212.<br>Statement II: July of year X has 31 days", "options": ["Data in Statement I alone is sufficient to answer the question while data in statement II is not", "Data in Statement II alone is sufficient to answer the question while data in statement I is not", "Both statements I and II together (but neither statement I nor II alone is sufficient) are sufficient to answer the question", "Data in statements I and II together are NOT sufficient to answer the question"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 135, "section": "Reasoning", "q": "WGKO is related to SCGK in a certain way based on the English alphabetical order. In the same way, GQUY is related to CMQU. To which of<br>the following options is UEIM related to, following the same logic?", "options": ["QAEI", "QASW", "QEIO", "QAXD"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 136, "section": "Reasoning", "q": "Select the pair which follows the same pattern as that followed by the two set of pairs given below. Both pairs follow the same pattern.<br>JMO : FIK<br>KST : GOP", "options": ["SFJ : OCG", "GYM : DUQ", "PRT : SUW", "TUG : PQC"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 137, "section": "Reasoning", "q": "Based on the English alphabetical order, three of the following four letter cluster pairs are alike in a certain way and thus form a group. Which is<br>the one that does not belong to that group?<br>(", "options": ["UW - TV", "FH - EG", "NP - OQ", "DF - CE"], "correct": [], "ignored": false, "ambiguous": false, "note": "Note: The odd man out is not based on the number of consonants/vowels or their position in the letter cluster)"}, {"num": 138, "section": "Reasoning", "q": "Based on the English alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that does<br>not belong to that group?<br>(", "options": ["DCB", "PON", "YYW", "QPO"], "correct": [], "ignored": false, "ambiguous": false, "note": "Note: The odd one out is not based on the number of consonants/vowels or their position in the letter cluster)"}, {"num": 139, "section": "Reasoning", "q": "What should come in place of ? in the given series based on the English alphabetical order?<br>BAN FER JIV NMZ ?", "options": ["RQD", "ROD", "RSF", "RDE"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 140, "section": "Reasoning", "q": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete?<br>AWY39 , FBD43 , KGI47 , PLN51 , ?", "options": ["UQS55", "UOS55", "UQT55", "VQS55"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 141, "section": "Reasoning", "q": "Fill in the given blank.<br>F is _____ of H. H is the son of E. E is the wife of F.", "options": ["Brother", "Son", "Father", "Sister"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 142, "section": "Reasoning", "q": "Five people C, G, P, Q and X have different ages. Only Q is younger than X. C is younger than P but older than G.<br>____ is the oldest.", "options": ["P", "C", "G", "Q"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 143, "section": "Reasoning", "q": "Read the given statement(s) and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at<br>variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement(s).<br>Statements:<br>All stones are rocks.<br>All rocks are pebbles.<br>Conclusions:<br>(I) All stones are pebbles.<br>(II) No pebble is a rock.", "options": ["Only I follows", "Only II follows", "Both follow", "Neither follows"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 144, "section": "Reasoning", "q": "Which of the following options is the closest approximate value which will come in place of the question mark(?) in the following equation?<br>34.02 + 11.87 × 4.09 – 19.06 = ?", "options": ["61", "62", "63", "65"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 145, "section": "Reasoning", "q": "If 1 is added to each odd digit and 2 is subtracted from each even digit in the number 5278461, which of the following digits will be second from<br>the left in the new number thus formed?", "options": ["0", "4", "6", "8"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 146, "section": "Reasoning", "q": "If &#x27;S&#x27; stands for &#x27;÷&#x27;, &#x27;T&#x27; stands for &#x27;×&#x27;, &#x27;U&#x27; stands for &#x27;+&#x27;, and &#x27;V&#x27; stands for &#x27;-&#x27;, what will come in place of question mark &#x27;?&#x27; in the following equation?<br>76 T 4 V 44 S 2 U 60 = ?", "options": ["342", "346", "348", "350"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 147, "section": "Reasoning", "q": "What will come in the place of &#x27;?&#x27; in the following equation, if &#x27;+&#x27; and &#x27;-&#x27; are interchanged and &#x27;×&#x27; and &#x27;÷&#x27; are interchanged?<br>60 - 12 + 36 ÷ 5 × 5 = ?", "options": ["32", "34", "36", "40"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 148, "section": "Reasoning", "q": "21 is related to 123 following a certain logic. Following the same logic, 25 is related to 147. To which of the following is 54 related to, following<br>the same logic?<br>(", "options": ["318", "321", "325", "345"], "correct": [], "ignored": false, "ambiguous": false, "note": "NOTE : Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding /subtracting /multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed)"}, {"num": 149, "section": "Reasoning", "q": "Below are given two sets of numbers. In each set of numbers, a certain mathematical operation on first number results in the second number.<br>Similarly, certain mathematical operation on second number results in the third number and so on. Which of the given options follows the same<br>set of operations as in question?<br>(NOTE – A two/three digit number cannot be broken into individual digits for operations e.g. if 37 is followed by 10, the operation cannot be 3+7<br>as a two digit number cannot be broken into individual digits)<br>10 - 20 - 23 - 46 ;<br>8 - 16 - 19 - 38", "options": ["9 - 18 - 21 - 42", "7 - 14 - 18 - 34", "8 - 16 - 18 - 36", "6 - 12 - 15 - 32"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}, {"num": 150, "section": "Reasoning", "q": "What should come in place of &#x27;?&#x27; in the given series?<br>35 60 110 185 285 ?", "options": ["408", "410", "415", "417"], "correct": [], "ignored": false, "ambiguous": false, "note": ""}];
+const SECTIONS = [
+  "English",
+  "Gujarati",
+  "General Awareness and Current Affairs",
+  "Quantitative Aptitude",
+  "Reasoning"
+];
+const STORAGE_KEY = "cce_paper_37_dvarkesh_v1";
+const TOTAL_SECONDS = 2 * 60 * 60; // 7200 seconds = 2 hours
+
+let state = {
+  candName: "Aspirant",
+  negMark: 0.25,
+  currentIdx: 0,
+  answers: {},     // idx -> 0..3
+  marked: {},      // idx -> true
+  visited: {},     // idx -> true
+  remaining: TOTAL_SECONDS,
+  submitted: false
+};
+let timerInterval = null;
+let isPaused = false;
+
+// Check for saved state on load
+(function init() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && !parsed.submitted && parsed.remaining > 0) {
+        document.getElementById("resumeBox").classList.remove("hidden");
+        document.getElementById("resumeBtn").classList.remove("hidden");
+      }
+    }
+  } catch (e) {}
+})();
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function startNewTest() {
+  const nameVal = document.getElementById("candName").value.trim() || "Aspirant";
+  const negVal = 0.25;
+  state = {
+    candName: nameVal,
+    negMark: negVal,
+    currentIdx: 0,
+    answers: {},
+    marked: {},
+    visited: { 0: true },
+    remaining: TOTAL_SECONDS,
+    submitted: false
+  };
+  saveState();
+  launchExamUI();
+}
+
+function resumeTest() {
+  try {
+    state = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    launchExamUI();
+  } catch (e) {
+    startNewTest();
+  }
+}
+
+function launchExamUI() {
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  document.getElementById("candDisplay").textContent = "Candidate: " + state.candName + " | Negative: -" + state.negMark;
+  renderSectionTabs();
+  renderQuestion();
+  startTimer();
+}
+
+function formatTime(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    if (isPaused || state.submitted) return;
+    state.remaining--;
+    if (state.remaining <= 0) {
+      state.remaining = 0;
+      updateTimerUI();
+      clearInterval(timerInterval);
+      alert("Time is up! Your test is being submitted automatically.");
+      submitTest();
+      return;
+    }
+    updateTimerUI();
+    if (state.remaining % 5 === 0) saveState();
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const el = document.getElementById("timerDisplay");
+  el.textContent = formatTime(state.remaining);
+  el.classList.remove("warn", "danger");
+  if (state.remaining <= 300) el.classList.add("danger");
+  else if (state.remaining <= 900) el.classList.add("warn");
+}
+
+function togglePause() {
+  isPaused = !isPaused;
+  document.getElementById("pauseOverlay").classList.toggle("hidden", !isPaused);
+}
+
+function renderSectionTabs() {
+  const bar = document.getElementById("sectionBar");
+  const curSec = QUESTIONS[state.currentIdx].section;
+  bar.innerHTML = "";
+  SECTIONS.forEach(sec => {
+    const idxs = QUESTIONS.map((q, i) => q.section === sec ? i : -1).filter(i => i >= 0);
+    const ansCount = idxs.filter(i => state.answers[i] !== undefined).length;
+    const btn = document.createElement("button");
+    btn.className = "sec-tab" + (sec === curSec ? " active" : "");
+    btn.innerHTML = sec.replace("General Awareness and Current Affairs", "General Awareness") +
+      `<span class="badge">${ansCount}/${idxs.length}</span>`;
+    btn.onclick = () => {
+      jumpTo(idxs[0]);
+    };
+    bar.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const q = QUESTIONS[idx];
+  state.visited[idx] = true;
+
+  document.getElementById("qNumLabel").textContent = `Question ${q.num} of ${QUESTIONS.length}`;
+  document.getElementById("qSecLabel").textContent = q.section;
+  document.getElementById("qIgnoredBanner").classList.toggle("hidden", !q.ignored);
+  document.getElementById("qText").innerHTML = q.q;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  q.options.forEach((opt, oi) => {
+    const div = document.createElement("div");
+    div.className = "opt-item" + (state.answers[idx] === oi ? " selected" : "");
+    div.innerHTML = `<div class="opt-letter">${letters[oi]}</div><div class="opt-text">${opt}</div>`;
+    div.onclick = () => {
+      state.answers[idx] = oi;
+      saveState();
+      renderQuestion();
+      renderSectionTabs();
+    };
+    list.appendChild(div);
+  });
+
+  document.getElementById("prevBtn").disabled = (idx === 0);
+  document.getElementById("nextBtn").textContent = (idx === QUESTIONS.length - 1) ? "Save" : "Save & Next →";
+
+  renderPalette();
+  renderSectionTabs();
+  saveState();
+}
+
+function renderPalette() {
+  const showAll = document.getElementById("showAllToggle").checked;
+  const curSec = QUESTIONS[state.currentIdx].section;
+  const grid = document.getElementById("paletteGrid");
+  grid.innerHTML = "";
+
+  let ans = 0, notAns = 0, mark = 0, unvis = 0;
+  QUESTIONS.forEach((q, i) => {
+    const isAns = state.answers[i] !== undefined;
+    const isMark = !!state.marked[i];
+    const isVis = !!state.visited[i];
+    if (isMark) mark++;
+    if (isAns) ans++;
+    else if (isVis) notAns++;
+    else unvis++;
+
+    if (!showAll && q.section !== curSec) return;
+
+    const b = document.createElement("button");
+    b.className = "p-btn";
+    if (i === state.currentIdx) b.classList.add("current");
+    if (isMark) b.classList.add("marked");
+    if (isAns) b.classList.add("answered");
+    else if (isVis && !isMark) b.classList.add("visited");
+    b.textContent = q.num;
+    b.onclick = () => jumpTo(i);
+    grid.appendChild(b);
+  });
+
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntNotAns").textContent = notAns;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntUnvis").textContent = unvis;
+  document.getElementById("paletteTitle").textContent = showAll ? "All 150 Questions" : curSec.replace("General Awareness and Current Affairs", "General Awareness");
+}
+
+function jumpTo(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+}
+function goPrev() {
+  if (state.currentIdx > 0) jumpTo(state.currentIdx - 1);
+}
+function goNext() {
+  if (state.currentIdx < QUESTIONS.length - 1) jumpTo(state.currentIdx + 1);
+}
+function clearResponse() {
+  delete state.answers[state.currentIdx];
+  delete state.marked[state.currentIdx];
+  renderQuestion();
+}
+function markAndNext() {
+  state.marked[state.currentIdx] = true;
+  if (state.currentIdx < QUESTIONS.length - 1) jumpTo(state.currentIdx + 1);
+  else renderQuestion();
+}
+
+function confirmSubmit() {
+  const ansCount = Object.keys(state.answers).length;
+  const ok = confirm(`You have answered ${ansCount} out of ${QUESTIONS.length} questions.\nTime remaining: ${formatTime(state.remaining)}.\n\nAre you sure you want to submit the test?`);
+  if (ok) submitTest();
+}
+
+function submitTest() {
+  state.submitted = true;
+  clearInterval(timerInterval);
+  saveState();
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("pauseOverlay").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  let correct = 0, wrong = 0, skip = 0, scoredTotal = 0;
+  const secStats = {};
+  SECTIONS.forEach(s => secStats[s] = { total: 0, correct: 0, wrong: 0, skip: 0 });
+
+  QUESTIONS.forEach((q, i) => {
+    const st = secStats[q.section];
+    if (q.ignored) return;
+    scoredTotal++;
+    st.total++;
+    const userAns = state.answers[i];
+    if (userAns === undefined) {
+      skip++; st.skip++;
+    } else if (q.correct.includes(userAns)) {
+      correct++; st.correct++;
+    } else {
+      wrong++; st.wrong++;
+    }
+  });
+
+  const negDeduction = +(wrong * state.negMark).toFixed(2);
+  const finalScore = +(correct - negDeduction).toFixed(2);
+  const attempted = correct + wrong;
+  const acc = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+  const timeTaken = formatTime(TOTAL_SECONDS - state.remaining);
+
+  document.getElementById("resCandName").textContent = `CCE PAPER 37 (QP38) (Prepared by: Dvarkesh B Mahera) — Candidate: ${state.candName}`;
+  document.getElementById("resScore").textContent = `${finalScore} / ${scoredTotal}`;
+  document.getElementById("resSub").textContent = `Accuracy: ${acc}% • Attempted: ${attempted}/${scoredTotal} • Time Taken: ${timeTaken}`;
+
+  document.getElementById("stCorrect").textContent = correct;
+  document.getElementById("stWrong").textContent = wrong;
+  document.getElementById("stSkip").textContent = skip;
+  document.getElementById("stNeg").textContent = "-" + negDeduction;
+  document.getElementById("stAcc").textContent = acc + "%";
+
+  const tbody = document.querySelector("#secResultTable tbody");
+  tbody.innerHTML = "";
+  SECTIONS.forEach(sec => {
+    const s = secStats[sec];
+    const sc = +(s.correct - s.wrong * state.negMark).toFixed(2);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><strong>${sec}</strong></td><td>${s.total}</td><td style="color:var(--green);font-weight:600;">${s.correct}</td><td style="color:var(--red);font-weight:600;">${s.wrong}</td><td>${s.skip}</td><td><strong>${sc}</strong></td>`;
+    tbody.appendChild(tr);
+  });
+
+  renderReview("all");
+  window.scrollTo(0, 0);
+}
+
+function renderReview(filter, btnEl) {
+  if (btnEl) {
+    document.querySelectorAll(".filter-bar .btn").forEach(b => {
+      b.classList.remove("btn-primary");
+      b.classList.add("btn-outline");
+    });
+    btnEl.classList.remove("btn-outline");
+    btnEl.classList.add("btn-primary");
+  }
+  const container = document.getElementById("reviewList");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  QUESTIONS.forEach((q, i) => {
+    const userAns = state.answers[i];
+    let status = "skip";
+    if (q.ignored) status = "ignored";
+    else if (q.correct.includes(userAns)) status = "correct";
+    else if (userAns !== undefined) status = "wrong";
+
+    if (filter !== "all" && status !== filter) return;
+
+    const div = document.createElement("div");
+    div.className = "review-item " + (status === "correct" ? "rev-correct" : status === "wrong" ? "rev-wrong" : "rev-skip");
+
+    const badgeText = q.ignored ? "Ignored (Official Discrepancy)" :
+      status === "correct" ? "✓ Correct (+1)" :
+      status === "wrong" ? `✗ Incorrect (-${state.negMark})` : "— Unattempted (0)";
+    const badgeColor = status === "correct" ? "var(--green)" : status === "wrong" ? "var(--red)" : "var(--muted)";
+
+    let optsHtml = '<div class="rev-opts">';
+    q.options.forEach((opt, oi) => {
+      let cls = "rev-opt";
+      let tag = "";
+      const isRight = !q.ignored && q.correct.includes(oi);
+      if (isRight) { cls += " is-correct"; tag = " ✓ Correct Answer"; }
+      if (userAns === oi && !isRight && !q.ignored) { cls += " is-wrong"; tag = " ✗ Your Answer"; }
+      else if (userAns === oi && isRight) { tag = " ✓ Your Answer"; }
+      optsHtml += `<div class="${cls}"><strong>${letters[oi]}.</strong> ${opt} <span style="font-size:0.8rem;opacity:0.85;">${tag}</span></div>`;
+    });
+    optsHtml += "</div>";
+
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <strong>Q${q.num}. <span style="color:var(--muted);font-weight:500;">(${q.section})</span></strong>
+        <span style="font-weight:700;font-size:0.85rem;color:${badgeColor};">${badgeText}</span>
+      </div>
+      <div>${q.q}</div>
+      ${optsHtml}
+    `;
+    container.appendChild(div);
+  });
+
+  if (!container.innerHTML) {
+    container.innerHTML = `<p style="color:var(--muted);padding:12px 0;">No questions in this category.</p>`;
+  }
+}
+
+function restartFromResult() {
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("resumeBox").classList.add("hidden");
+  document.getElementById("resumeBtn").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
